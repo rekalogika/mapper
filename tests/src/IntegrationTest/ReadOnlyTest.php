@@ -15,24 +15,11 @@ namespace Rekalogika\Mapper\Tests\IntegrationTest;
 
 use PHPUnit\Framework\Attributes\RequiresPhp;
 use Rekalogika\Mapper\Tests\Common\FrameworkTestCase;
-use Rekalogika\Mapper\Tests\Fixtures\ReadOnly\FinalReadOnlyObjectDto;
 use Rekalogika\Mapper\Tests\Fixtures\ReadOnly\ReadOnlyObjectDto;
 use Rekalogika\Mapper\Tests\Fixtures\ReadOnly\Source;
 
 class ReadOnlyTest extends FrameworkTestCase
 {
-    /**
-     * PHP 8.4 supports final proxying
-     */
-    #[RequiresPhp('< 8.4.0')]
-    public function testToFinalReadOnly(): void
-    {
-        $source = new Source('foo');
-        $target = $this->mapper->map($source, FinalReadOnlyObjectDto::class);
-        $this->assertNotUninitializedProxy($target);
-        $this->assertSame('foo', $target->name);
-    }
-
     /**
      * In PHP 8.2, readonly class can't be lazy
      */

@@ -15,6 +15,7 @@ namespace Rekalogika\Mapper\Proxy\Implementation;
 
 use Rekalogika\Mapper\Proxy\ProxyFactoryInterface;
 use Rekalogika\Mapper\Proxy\ProxyMetadataFactoryInterface;
+use Rekalogika\Mapper\Transformer\Exception\ClassNotInstantiableException;
 
 /**
  * @internal
@@ -38,10 +39,14 @@ final readonly class PhpProxyFactory implements ProxyFactoryInterface
         $initializer,
         array $eagerProperties = [],
     ): object {
+        $reflectionClass = new \ReflectionClass($class);
+
+        if (!$reflectionClass->isInstantiable()) {
+            throw new ClassNotInstantiableException($class);
+        }
+
         $classMetadata = $this->proxyMetadataFactory->getMetadata($class);
         $properties = $classMetadata->getPropertyMetadatas($eagerProperties);
-
-        $reflectionClass = new \ReflectionClass($class);
 
         /**
          * @psalm-suppress InvalidArgument

@@ -16,7 +16,6 @@ namespace Rekalogika\Mapper\Debug;
 use Rekalogika\Mapper\Transformer\TransformerInterface;
 use Rekalogika\Mapper\Util\TypeUtil;
 use Symfony\Component\TypeInfo\Type;
-use Symfony\Component\VarExporter\LazyObjectInterface;
 
 /**
  * @internal
@@ -28,6 +27,8 @@ final class TraceData
     private readonly string $existingTargetType;
 
     private ?string $resultType = null;
+
+    private bool $resultIsLazy = false;
 
     private ?float $time = null;
 
@@ -93,6 +94,15 @@ final class TraceData
     private function finalizeResult(mixed $result): void
     {
         $this->resultType = get_debug_type($result);
+
+        if (\is_object($result)) {
+            try {
+                $this->resultIsLazy = (new \ReflectionClass($result))
+                    ->isUninitializedLazyObject($result);
+            } catch (\ReflectionException) {
+                $this->resultIsLazy = false;
+            }
+        }
     }
 
     public function getTime(): float
@@ -183,12 +193,7 @@ final class TraceData
 
     public function isLazyLoadingResult(): bool
     {
-        $class = $this->getResultType();
-        if (!class_exists($class)) {
-            return false;
-        }
-
-        return is_a($class, LazyObjectInterface::class, true);
+        return $this->resultIsLazy;
     }
 
     public function getTotalMappingsIncludingSubMappings(): int

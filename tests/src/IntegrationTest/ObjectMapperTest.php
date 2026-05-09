@@ -14,11 +14,8 @@ declare(strict_types=1);
 namespace Rekalogika\Mapper\Tests\IntegrationTest;
 
 use Brick\Money\Money;
-use PHPUnit\Framework\Attributes\RequiresPhp;
-use Rekalogika\Mapper\Proxy\Exception\ProxyNotSupportedException;
 use Rekalogika\Mapper\Tests\Common\FrameworkTestCase;
 use Rekalogika\Mapper\Tests\Fixtures\ObjectMapper\Baz;
-use Rekalogika\Mapper\Tests\Fixtures\ObjectMapper\FinalPersonDto;
 use Rekalogika\Mapper\Tests\Fixtures\ObjectMapper\Foo;
 use Rekalogika\Mapper\Tests\Fixtures\ObjectMapper\MoneyDto;
 use Rekalogika\Mapper\Tests\Fixtures\ObjectMapper\MoneyDtoForProxy;
@@ -150,17 +147,6 @@ class ObjectMapperTest extends FrameworkTestCase
         $this->assertTrue($person->isGetIdIsCalled());
         $this->assertTrue($person->isGetNameIsCalled());
         $this->assertNotUninitializedProxy($result);
-    }
-
-    /**
-     * PHP lazy objects support final objects
-     */
-    #[RequiresPhp('< 8.4')]
-    public function testErrorFinalTarget(): void
-    {
-        $person = new Person('1', 'John Doe');
-        $this->expectException(ProxyNotSupportedException::class);
-        $result = $this->mapper->map($person, FinalPersonDto::class);
     }
 
     public function testUnionType(): void

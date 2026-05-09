@@ -36,14 +36,8 @@ use Rekalogika\Mapper\Proxy\Implementation\CachingProxyMetadataFactory;
 use Rekalogika\Mapper\Proxy\Implementation\DoctrineProxyFactory;
 use Rekalogika\Mapper\Proxy\Implementation\DynamicPropertiesProxyFactory;
 use Rekalogika\Mapper\Proxy\Implementation\PhpProxyFactory;
-use Rekalogika\Mapper\Proxy\Implementation\ProxyFactory;
-use Rekalogika\Mapper\Proxy\Implementation\ProxyGenerator;
 use Rekalogika\Mapper\Proxy\Implementation\ProxyMetadataFactory;
-use Rekalogika\Mapper\Proxy\Implementation\ProxyRegistry;
-use Rekalogika\Mapper\Proxy\Implementation\VarExporterProxyFactory;
-use Rekalogika\Mapper\Proxy\Implementation\WarmableVarExporterProxyFactory;
 use Rekalogika\Mapper\Proxy\ProxyFactoryInterface;
-use Rekalogika\Mapper\Proxy\ProxyGeneratorInterface;
 use Rekalogika\Mapper\SubMapper\Implementation\SubMapperFactory;
 use Rekalogika\Mapper\Transformer\ArrayLikeMetadata\Implementation\ArrayLikeMetadataFactory;
 use Rekalogika\Mapper\Transformer\ArrayLikeMetadata\Implementation\CachingArrayLikeMetadataFactory;
@@ -332,7 +326,6 @@ return static function (ContainerConfigurator $containerConfigurator): void {
         ->args([
             service('.inner'),
             service($createCache($services, 'object_to_object_metadata_factory')),
-            service('rekalogika.mapper.proxy.factory.var_exporter.warmable'),
             param('kernel.debug'),
         ]);
 
@@ -452,50 +445,13 @@ return static function (ContainerConfigurator $containerConfigurator): void {
         ->args([service('doctrine')])
         ->tag('rekalogika.mapper.eager_properties_resolver', ['priority' => -500]);
 
-    # proxy generator
-
-    // @todo remove alias
-    $services
-        ->alias(ProxyGeneratorInterface::class, 'rekalogika.mapper.proxy.generator');
-
-    $services
-        ->set('rekalogika.mapper.proxy.generator', ProxyGenerator::class);
-
-    # proxy registry
-
-    $services
-        ->set('rekalogika.mapper.proxy.registry', ProxyRegistry::class)
-        ->args([
-            '$proxyDirectory' => '%kernel.cache_dir%/rekalogika-mapper/proxy',
-            '$preWarmedProxyDirectory' => '%kernel.build_dir%/rekalogika-mapper/pre-warmed-proxy',
-        ]);
-
-    $services
-        ->alias('rekalogika.mapper.proxy_autoloader', 'rekalogika.mapper.proxy.registry')
-        ->public();
-
     # proxy factory
 
     $services
         ->alias(ProxyFactoryInterface::class, 'rekalogika.mapper.proxy.factory');
 
     $services
-        ->set('rekalogika.mapper.proxy.factory', ProxyFactory::class)
-        ->args([
-            service('rekalogika.mapper.proxy.factory.var_exporter'),
-            service('rekalogika.mapper.proxy.factory.php'),
-        ]);
-
-    $services
-        ->set('rekalogika.mapper.proxy.factory.var_exporter', VarExporterProxyFactory::class)
-        ->args([
-            service('rekalogika.mapper.proxy.registry'),
-            service('rekalogika.mapper.proxy.generator'),
-            service('rekalogika.mapper.proxy.metadata_factory'),
-        ]);
-
-    $services
-        ->set('rekalogika.mapper.proxy.factory.php', PhpProxyFactory::class)
+        ->set('rekalogika.mapper.proxy.factory', PhpProxyFactory::class)
         ->args([
             service('rekalogika.mapper.proxy.metadata_factory'),
         ]);
@@ -516,15 +472,6 @@ return static function (ContainerConfigurator $containerConfigurator): void {
         ->args([
             service('.inner'),
             service('rekalogika.mapper.proxy.metadata_factory'),
-        ]);
-
-    # warmable proxy factory
-
-    $services
-        ->set('rekalogika.mapper.proxy.factory.var_exporter.warmable', WarmableVarExporterProxyFactory::class)
-        ->args([
-            service('rekalogika.mapper.proxy.registry'),
-            service('rekalogika.mapper.proxy.generator'),
         ]);
 
     # proxy metadata

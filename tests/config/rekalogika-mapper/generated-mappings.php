@@ -20,37 +20,37 @@ return function (MappingCollection $mappingCollection): void {
     );
     
     $mappingCollection->addObjectMapping(
-        // tests/src/IntegrationTest/ObjectMapperTest.php on line 49
+        // tests/src/IntegrationTest/ObjectMapperTest.php on line 46
         source: \Brick\Money\Money::class,
         target: \Rekalogika\Mapper\Tests\Fixtures\ObjectMapper\MoneyDto::class
     );
     
     $mappingCollection->addObjectMapping(
-        // tests/src/IntegrationTest/ObjectMapperTest.php on line 90
+        // tests/src/IntegrationTest/ObjectMapperTest.php on line 87
         source: \Brick\Money\Money::class,
         target: \Rekalogika\Mapper\Tests\Fixtures\ObjectMapper\MoneyDtoForProxy::class
     );
     
     $mappingCollection->addObjectMapping(
-        // tests/src/IntegrationTest/ObjectMapperTest.php on line 130
+        // tests/src/IntegrationTest/ObjectMapperTest.php on line 127
         source: \Brick\Money\Money::class,
         target: \Rekalogika\Mapper\Tests\Fixtures\ObjectMapper\MoneyDtoForTargetInvalidTypeHint::class
     );
     
     $mappingCollection->addObjectMapping(
-        // tests/src/IntegrationTest/ObjectMapperTest.php on line 103
+        // tests/src/IntegrationTest/ObjectMapperTest.php on line 100
         source: \Brick\Money\Money::class,
         target: \Rekalogika\Mapper\Tests\Fixtures\ObjectMapper\MoneyDtoForTargetModification::class
     );
     
     $mappingCollection->addObjectMapping(
-        // tests/src/IntegrationTest/ObjectMapperTest.php on line 116
+        // tests/src/IntegrationTest/ObjectMapperTest.php on line 113
         source: \Brick\Money\Money::class,
         target: \Rekalogika\Mapper\Tests\Fixtures\ObjectMapper\MoneyDtoForTargetReplacement::class
     );
     
     $mappingCollection->addObjectMapping(
-        // tests/src/IntegrationTest/ObjectMapperTest.php on line 69
+        // tests/src/IntegrationTest/ObjectMapperTest.php on line 66
         source: \Brick\Money\Money::class,
         target: \Rekalogika\Mapper\Tests\Fixtures\ObjectMapper\MoneyDtoInterface::class
     );
@@ -497,43 +497,31 @@ return function (MappingCollection $mappingCollection): void {
     );
     
     $mappingCollection->addObjectMapping(
-        // tests/src/IntegrationTest/LazyObjectTest.php on lines 98, 108
+        // tests/src/IntegrationTest/LazyObjectTest.php on lines 69, 79
         source: \Rekalogika\Mapper\Tests\Fixtures\LazyObject\ObjectWithId::class,
         target: \Rekalogika\Mapper\Tests\Fixtures\LazyObject\ChildObjectWithIdDto::class
     );
     
     $mappingCollection->addObjectMapping(
-        // tests/src/IntegrationTest/LazyObjectTest.php on lines 37, 46
+        // tests/src/IntegrationTest/LazyObjectTest.php on lines 35, 44
         source: \Rekalogika\Mapper\Tests\Fixtures\LazyObject\ObjectWithId::class,
         target: \Rekalogika\Mapper\Tests\Fixtures\LazyObject\ObjectWithIdDto::class
     );
     
     $mappingCollection->addObjectMapping(
-        // tests/src/IntegrationTest/LazyObjectTest.php on line 69
+        // tests/src/IntegrationTest/LazyObjectTest.php on line 54
         source: \Rekalogika\Mapper\Tests\Fixtures\LazyObject\ObjectWithId::class,
         target: \Rekalogika\Mapper\Tests\Fixtures\LazyObject\ObjectWithIdEagerDto::class
     );
     
     $mappingCollection->addObjectMapping(
-        // tests/src/IntegrationTest/LazyObjectTest.php on line 60
-        source: \Rekalogika\Mapper\Tests\Fixtures\LazyObject\ObjectWithId::class,
-        target: \Rekalogika\Mapper\Tests\Fixtures\LazyObject\ObjectWithIdFinalDto::class
-    );
-    
-    $mappingCollection->addObjectMapping(
-        // tests/src/IntegrationTest/LazyObjectTest.php on line 83
-        source: \Rekalogika\Mapper\Tests\Fixtures\LazyObject\ObjectWithId::class,
-        target: \Rekalogika\Mapper\Tests\Fixtures\LazyObject\ObjectWithIdReadOnlyDto::class
-    );
-    
-    $mappingCollection->addObjectMapping(
-        // tests/src/IntegrationTest/LazyObjectTest.php on line 118
+        // tests/src/IntegrationTest/LazyObjectTest.php on line 89
         source: \Rekalogika\Mapper\Tests\Fixtures\LazyObject\ObjectWithIdAndName::class,
         target: \Rekalogika\Mapper\Tests\Fixtures\LazyObject\ObjectWithIdAndNameInConstructorDto::class
     );
     
     $mappingCollection->addObjectMapping(
-        // tests/src/IntegrationTest/LazyObjectTest.php on line 134
+        // tests/src/IntegrationTest/LazyObjectTest.php on line 105
         source: \Rekalogika\Mapper\Tests\Fixtures\LazyObject\ObjectWithIdAndName::class,
         target: \Rekalogika\Mapper\Tests\Fixtures\LazyObject\ObjectWithIdInConstructorDto::class
     );
@@ -695,37 +683,31 @@ return function (MappingCollection $mappingCollection): void {
     );
     
     $mappingCollection->addObjectMapping(
-        // tests/src/IntegrationTest/ObjectMapperTest.php on line 179
+        // tests/src/IntegrationTest/ObjectMapperTest.php on line 165
         source: \Rekalogika\Mapper\Tests\Fixtures\ObjectMapper\Baz::class,
         target: \Rekalogika\Mapper\Tests\Fixtures\ObjectMapper\Foo::class
     );
     
     $mappingCollection->addObjectMapping(
-        // tests/src/IntegrationTest/ObjectMapperTest.php on line 169
+        // tests/src/IntegrationTest/ObjectMapperTest.php on line 155
         source: \Rekalogika\Mapper\Tests\Fixtures\ObjectMapper\Foo::class,
         target: \Rekalogika\Mapper\Tests\Fixtures\ObjectMapper\Baz::class
     );
     
     $mappingCollection->addObjectMapping(
-        // tests/src/IntegrationTest/ObjectMapperTest.php on line 59
+        // tests/src/IntegrationTest/ObjectMapperTest.php on line 56
         source: \Rekalogika\Mapper\Tests\Fixtures\ObjectMapper\MoneyDto::class,
         target: \Brick\Money\Money::class
     );
     
     $mappingCollection->addObjectMapping(
-        // tests/src/IntegrationTest/ObjectMapperTest.php on line 80
+        // tests/src/IntegrationTest/ObjectMapperTest.php on line 77
         source: \Rekalogika\Mapper\Tests\Fixtures\ObjectMapper\MoneyDtoToo::class,
         target: \Brick\Money\Money::class
     );
     
     $mappingCollection->addObjectMapping(
-        // tests/src/IntegrationTest/ObjectMapperTest.php on line 163
-        source: \Rekalogika\Mapper\Tests\Fixtures\ObjectMapper\Person::class,
-        target: \Rekalogika\Mapper\Tests\Fixtures\ObjectMapper\FinalPersonDto::class
-    );
-    
-    $mappingCollection->addObjectMapping(
-        // tests/src/IntegrationTest/ObjectMapperTest.php on line 136
+        // tests/src/IntegrationTest/ObjectMapperTest.php on line 133
         source: \Rekalogika\Mapper\Tests\Fixtures\ObjectMapper\Person::class,
         target: \Rekalogika\Mapper\Tests\Fixtures\ObjectMapper\PersonDto::class
     );
@@ -821,13 +803,7 @@ return function (MappingCollection $mappingCollection): void {
     );
     
     $mappingCollection->addObjectMapping(
-        // tests/src/IntegrationTest/ReadOnlyTest.php on line 31
-        source: \Rekalogika\Mapper\Tests\Fixtures\ReadOnly\Source::class,
-        target: \Rekalogika\Mapper\Tests\Fixtures\ReadOnly\FinalReadOnlyObjectDto::class
-    );
-    
-    $mappingCollection->addObjectMapping(
-        // tests/src/IntegrationTest/ReadOnlyTest.php on line 43
+        // tests/src/IntegrationTest/ReadOnlyTest.php on line 30
         source: \Rekalogika\Mapper\Tests\Fixtures\ReadOnly\Source::class,
         target: \Rekalogika\Mapper\Tests\Fixtures\ReadOnly\ReadOnlyObjectDto::class
     );
@@ -965,7 +941,7 @@ return function (MappingCollection $mappingCollection): void {
     );
     
     $mappingCollection->addObjectMapping(
-        // tests/src/IntegrationTest/LazyObjectTest.php on lines 153, 163
+        // tests/src/IntegrationTest/LazyObjectTest.php on lines 124, 134
         // tests/src/IntegrationTest/ScalarToScalar/ScalarPropertiesMappingTestCase.php on line 31
         source: \Rekalogika\Mapper\Tests\Fixtures\Scalar\ObjectWithScalarProperties::class,
         target: \Rekalogika\Mapper\Tests\Fixtures\ScalarDto\ObjectWithScalarPropertiesDto::class

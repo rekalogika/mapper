@@ -16,9 +16,7 @@ namespace Rekalogika\Mapper\Transformer\ObjectToObjectMetadata\Implementation;
 use Psr\Cache\CacheItemPoolInterface;
 use Rekalogika\Mapper\CacheWarmer\WarmableCacheInterface;
 use Rekalogika\Mapper\CacheWarmer\WarmableObjectToObjectMetadataFactoryInterface;
-use Rekalogika\Mapper\CacheWarmer\WarmableProxyFactoryInterface;
 use Rekalogika\Mapper\Exception\RuntimeException;
-use Rekalogika\Mapper\Transformer\MetadataUtil\TargetClassResolver\TargetClassResolver;
 use Rekalogika\Mapper\Transformer\ObjectToObjectMetadata\ObjectToObjectMetadata;
 use Rekalogika\Mapper\Transformer\ObjectToObjectMetadata\ObjectToObjectMetadataFactoryInterface;
 use Rekalogika\Mapper\Util\ClassUtil;
@@ -38,7 +36,6 @@ final class CachingObjectToObjectMetadataFactory implements
     public function __construct(
         private readonly ObjectToObjectMetadataFactoryInterface $decorated,
         private readonly CacheItemPoolInterface $cacheItemPool,
-        private readonly WarmableProxyFactoryInterface $proxyFactory,
         private readonly bool $debug,
     ) {}
 
@@ -145,8 +142,6 @@ final class CachingObjectToObjectMetadataFactory implements
                 ->createObjectToObjectMetadata($sourceClass, $targetClass);
         }
 
-        $this->warmProxy($sourceClass, $targetClass);
-
         $result = $this->decorated
             ->createObjectToObjectMetadata($sourceClass, $targetClass);
 
@@ -158,25 +153,5 @@ final class CachingObjectToObjectMetadataFactory implements
         $this->cacheItemPool->saveWarmedUp($cacheItem);
 
         return $result;
-    }
-
-    /**
-     * @param class-string $sourceClass
-     * @param class-string $targetClass
-     */
-    private function warmProxy(string $sourceClass, string $targetClass): void
-    {
-        $targetClassResolver = new TargetClassResolver();
-
-        $allConcreteTargetClasses = $targetClassResolver
-            ->getAllConcreteTargetClasses($sourceClass, $targetClass);
-
-        foreach ($allConcreteTargetClasses as $concreteTargetClass) {
-            $this->proxyFactory->warmingCreateProxy($concreteTargetClass);
-        }
-
-        $this->proxyFactory->warmingCreateProxy($targetClass);
-
-        clearstatcache();
     }
 }

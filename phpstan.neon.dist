@@ -28,21 +28,6 @@ parameters:
             identifier: classConstant.internalClass
             path: config/*
         -
-            message: '#Call to an undefined method ReflectionClass<.*>::newLazyGhost#'
-            reportUnmatched: false
-        -
-            message: '#Call to an undefined method ReflectionProperty::skipLazyInitialization#'
-            reportUnmatched: false
-        -
-            message: '#Call to an undefined method ReflectionClass<.*>::initializeLazyObject#'
-            reportUnmatched: false
-        -
-            message: '#Call to an undefined method ReflectionClass<.*>::isUninitializedLazyObject#'
-            reportUnmatched: false
-        -
-            message: '#deprecated method generateLazyGhost\(\) of class Symfony\\Component\\VarExporter\\ProxyHelper:#'
-            reportUnmatched: false
-        -
             identifier: ekinoBannedCode.test
             path: src/Util/TypeUtil.php
 

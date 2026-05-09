@@ -35,16 +35,9 @@ use Rekalogika\Mapper\Mapping\MappingFactoryInterface;
 use Rekalogika\Mapper\ObjectCache\Implementation\ObjectCacheFactory;
 use Rekalogika\Mapper\ObjectCache\ObjectCacheFactoryInterface;
 use Rekalogika\Mapper\Proxy\Implementation\PhpProxyFactory;
-use Rekalogika\Mapper\Proxy\Implementation\ProxyFactory;
-use Rekalogika\Mapper\Proxy\Implementation\ProxyGenerator;
 use Rekalogika\Mapper\Proxy\Implementation\ProxyMetadataFactory;
-use Rekalogika\Mapper\Proxy\Implementation\ProxyRegistry;
-use Rekalogika\Mapper\Proxy\Implementation\VarExporterProxyFactory;
-use Rekalogika\Mapper\Proxy\ProxyAutoloaderInterface;
 use Rekalogika\Mapper\Proxy\ProxyFactoryInterface;
-use Rekalogika\Mapper\Proxy\ProxyGeneratorInterface;
 use Rekalogika\Mapper\Proxy\ProxyMetadataFactoryInterface;
-use Rekalogika\Mapper\Proxy\ProxyRegistryInterface;
 use Rekalogika\Mapper\ServiceMethod\ServiceMethodSpecification;
 use Rekalogika\Mapper\SubMapper\Implementation\SubMapperFactory;
 use Rekalogika\Mapper\SubMapper\SubMapperFactoryInterface;
@@ -180,17 +173,7 @@ class MapperFactory
 
     private ?EagerPropertiesResolverInterface $eagerPropertiesResolver = null;
 
-    private ?ProxyGeneratorInterface $proxyGenerator = null;
-
-    private ?ProxyRegistryInterface $proxyRegistry = null;
-
-    private ?ProxyAutoloaderInterface $proxyAutoLoader = null;
-
     private ?ProxyFactoryInterface $proxyFactory = null;
-
-    private ?VarExporterProxyFactory $varExporterProxyFactory = null;
-
-    private ?PhpProxyFactory $phpProxyFactory = null;
 
     private ?ProxyMetadataFactoryInterface $proxyMetadataFactory = null;
 
@@ -764,67 +747,11 @@ class MapperFactory
         return $this->eagerPropertiesResolver;
     }
 
-    protected function getProxyGenerator(): ProxyGeneratorInterface
-    {
-        if (null === $this->proxyGenerator) {
-            $this->proxyGenerator = new ProxyGenerator();
-        }
-
-        return $this->proxyGenerator;
-    }
-
-    protected function getProxyRegistry(): ProxyRegistryInterface
-    {
-        if (null === $this->proxyRegistry) {
-            $this->proxyRegistry = new ProxyRegistry(
-                proxyDirectory: '/tmp/rekalogika-mapper',
-            );
-        }
-
-        return $this->proxyRegistry;
-    }
-
-    protected function getProxyAutoLoader(): ProxyAutoloaderInterface
-    {
-        if (null === $this->proxyAutoLoader) {
-            $proxyRegistry = $this->getProxyRegistry();
-            \assert($proxyRegistry instanceof ProxyAutoloaderInterface);
-            $this->proxyAutoLoader = $proxyRegistry;
-        }
-
-        return $this->proxyAutoLoader;
-    }
-
-    protected function getVarExporterProxyFactory(): VarExporterProxyFactory
-    {
-        if (null === $this->varExporterProxyFactory) {
-            $this->varExporterProxyFactory = new VarExporterProxyFactory(
-                $this->getProxyRegistry(),
-                $this->getProxyGenerator(),
-                $this->getProxyMetadataFactory(),
-            );
-        }
-
-        return $this->varExporterProxyFactory;
-    }
-
-    protected function getPhpProxyFactory(): PhpProxyFactory
-    {
-        if (null === $this->phpProxyFactory) {
-            $this->phpProxyFactory = new PhpProxyFactory(
-                $this->getProxyMetadataFactory(),
-            );
-        }
-
-        return $this->phpProxyFactory;
-    }
-
     protected function getProxyFactory(): ProxyFactoryInterface
     {
         if (null === $this->proxyFactory) {
-            $this->proxyFactory = new ProxyFactory(
-                $this->getVarExporterProxyFactory(),
-                $this->getPhpProxyFactory(),
+            $this->proxyFactory = new PhpProxyFactory(
+                $this->getProxyMetadataFactory(),
             );
         }
 

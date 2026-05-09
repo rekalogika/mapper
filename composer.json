@@ -23,24 +23,24 @@
         }
     ],
     "require": {
-        "php": ">=8.2",
+        "php": ">=8.4",
         "doctrine/collections": "^2.1",
         "phpdocumentor/reflection-docblock": "^5.3 || ^6.0",
         "phpstan/phpdoc-parser": "^1.25 || ^2.1",
         "psr/container": "^2.0",
-        "symfony/cache": "^7.0 || ^8.0",
-        "symfony/clock": "^7.0 || ^8.0",
-        "symfony/config": "^7.0 || ^8.0",
-        "symfony/console": "^7.0 || ^8.0",
-        "symfony/dependency-injection": "^6.4.11 || ^6.5 || ^7.1.4 || ^7.2 || ^8.0",
-        "symfony/filesystem": "^7.0 || ^8.0",
-        "symfony/finder": "^7.0 || ^8.0",
-        "symfony/property-access": "^7.0 || ^8.0",
-        "symfony/property-info": "7.0.0 - 7.0.8 || 7.1.0 - 7.1.1 || ^7.1.3 || ^7.2",
-        "symfony/type-info": "^7.0 || ^8.0",
-        "symfony/serializer": "^7.0 || ^8.0",
+        "symfony/cache": "^7.4 || ^8.0",
+        "symfony/clock": "^7.4 || ^8.0",
+        "symfony/config": "^7.4 || ^8.0",
+        "symfony/console": "^7.4 || ^8.0",
+        "symfony/dependency-injection": "^7.4 || ^8.0",
+        "symfony/filesystem": "^7.4 || ^8.0",
+        "symfony/finder": "^7.4 || ^8.0",
+        "symfony/property-access": "^7.4 || ^8.0",
+        "symfony/property-info": "^7.4 || ^8.0",
+        "symfony/type-info": "^7.4 || ^8.0",
+        "symfony/serializer": "^7.4 || ^8.0",
         "symfony/service-contracts": "^3.0",
-        "symfony/var-exporter": "^6.4.1 || ^6.5 || ^7.0.1 || ^7.1 || ^8.0"
+        "symfony/var-exporter": "^7.4 || ^8.0"
     },
     "require-dev": {
         "bnf/phpstan-psr-container": "^1.1",
@@ -59,18 +59,17 @@
         "psr/log": "^3.0",
         "ramsey/uuid": "^3.0 || ^4.0",
         "rector/rector": "^2.3",
-        "symfony/debug-bundle": "^7.0 || ^8.0",
-        "symfony/dotenv": "^7.0 || ^8.0",
-        "symfony/framework-bundle": "^7.0 || ^8.0",
-        "symfony/http-kernel": "^7.0 ||^8.0",
+        "symfony/debug-bundle": "^7.4 || ^8.0",
+        "symfony/dotenv": "^7.4 || ^8.0",
+        "symfony/framework-bundle": "^7.4 || ^8.0",
+        "symfony/http-kernel": "^7.4 || ^8.0",
         "symfony/monolog-bundle": "^3.0 || ^4.0",
-        "symfony/polyfill-php83": "^1.30",
-        "symfony/runtime": "^7.0 || ^8.0",
-        "symfony/stopwatch": "^7.0 || ^8.0",
-        "symfony/uid": "^7.0 || ^8.0",
-        "symfony/var-dumper": "^7.0 || ^8.0",
-        "symfony/web-profiler-bundle": "^7.0 || ^8.0",
-        "symfony/yaml": "^7.0 || ^8.0",
+        "symfony/runtime": "^7.4 || ^8.0",
+        "symfony/stopwatch": "^7.4 || ^8.0",
+        "symfony/uid": "^7.4 || ^8.0",
+        "symfony/var-dumper": "^7.4 || ^8.0",
+        "symfony/web-profiler-bundle": "^7.4 || ^8.0",
+        "symfony/yaml": "^7.4 || ^8.0",
         "twig/twig": "^3.11.2 || ^3.12",
         "vimeo/psalm": "^6.0"
     },
@@ -101,7 +100,7 @@
             ]
         },
         "branch-alias": {
-            "dev-main": "1.10.x-dev"
+            "dev-main": "4.0.x-dev"
         }
     }
 }

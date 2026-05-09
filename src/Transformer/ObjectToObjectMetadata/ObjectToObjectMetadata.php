@@ -13,7 +13,6 @@ declare(strict_types=1);
 
 namespace Rekalogika\Mapper\Transformer\ObjectToObjectMetadata;
 
-use Rekalogika\Mapper\Proxy\ProxyNamer;
 use Rekalogika\Mapper\Transformer\Context\SourceClassAttributes;
 use Rekalogika\Mapper\Transformer\Context\TargetClassAttributes;
 
@@ -279,6 +278,10 @@ final readonly class ObjectToObjectMetadata
     }
 
     /**
+     * Returns the class name of the lazy proxy. With PHP 8.4 native lazy
+     * objects, the proxy IS the target class itself — there is no longer a
+     * generated subclass.
+     *
      * @return class-string|null
      */
     public function getTargetProxyClass(): ?string
@@ -287,8 +290,7 @@ final readonly class ObjectToObjectMetadata
             return null;
         }
 
-        /** @var class-string */
-        return ProxyNamer::generateProxyClassName($this->targetClass);
+        return $this->targetClass;
     }
 
     public function canUseTargetProxy(): bool

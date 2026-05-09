@@ -23,9 +23,7 @@ use Rekalogika\Mapper\Tests\Fixtures\LazyObject\ObjectWithIdAndName;
 use Rekalogika\Mapper\Tests\Fixtures\LazyObject\ObjectWithIdAndNameInConstructorDto;
 use Rekalogika\Mapper\Tests\Fixtures\LazyObject\ObjectWithIdDto;
 use Rekalogika\Mapper\Tests\Fixtures\LazyObject\ObjectWithIdEagerDto;
-use Rekalogika\Mapper\Tests\Fixtures\LazyObject\ObjectWithIdFinalDto;
 use Rekalogika\Mapper\Tests\Fixtures\LazyObject\ObjectWithIdInConstructorDto;
-use Rekalogika\Mapper\Tests\Fixtures\LazyObject\ObjectWithIdReadOnlyDto;
 use Rekalogika\Mapper\Tests\Fixtures\Scalar\ObjectWithScalarProperties;
 use Rekalogika\Mapper\Tests\Fixtures\ScalarDto\ObjectWithScalarPropertiesDto;
 
@@ -47,19 +45,6 @@ class LazyObjectTest extends FrameworkTestCase
         $this->initialize($target);
     }
 
-    /**
-     * PHP lazy objects support final objects
-     */
-    #[RequiresPhp('< 8.4')]
-    public function testFinal(): void
-    {
-        // final class can't be lazy
-        $this->expectException(\LogicException::class);
-        $this->expectExceptionMessage('If lazy, this method must not be called');
-        $source = new ObjectWithId();
-        $this->mapper->map($source, ObjectWithIdFinalDto::class);
-    }
-
     public function testEagerAttribute(): void
     {
         // eager-marked class can't be lazy
@@ -67,20 +52,6 @@ class LazyObjectTest extends FrameworkTestCase
         $this->expectExceptionMessage('If lazy, this method must not be called');
         $source = new ObjectWithId();
         $this->mapper->map($source, ObjectWithIdEagerDto::class);
-    }
-
-    /**
-     * In PHP 8.2, readonly class can't be lazy
-     */
-    #[RequiresPhp('8.2.*')]
-    public function testReadOnly82(): void
-    {
-        // should not use proxy. if a proxy is not used, it should throw an
-        // exception
-        $this->expectException(\LogicException::class);
-        $this->expectExceptionMessage('If lazy, this method must not be called');
-        $source = new ObjectWithId();
-        $target = $this->mapper->map($source, ObjectWithIdReadOnlyDto::class);
     }
 
     /**

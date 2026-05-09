@@ -24,7 +24,6 @@ use Rekalogika\Mapper\IterableMapperInterface;
 use Rekalogika\Mapper\MapperInterface;
 use Rekalogika\Mapper\Tests\Services\TestLogger;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
-use Symfony\Component\VarExporter\LazyObjectInterface;
 
 /**
  * @property MapperInterface $mapper
@@ -135,50 +134,24 @@ abstract class FrameworkTestCase extends KernelTestCase
 
     protected function initialize(object $object): void
     {
-        if (\PHP_VERSION_ID >= 80400) {
-            $reflection = new \ReflectionClass($object);
-
-            /**
-             * @psalm-suppress UndefinedMethod
-             */
-            $reflection->initializeLazyObject($object);
-        } else {
-            if ($object instanceof LazyObjectInterface) {
-                $object->initializeLazyObject();
-            }
-        }
+        $reflection = new \ReflectionClass($object);
+        $reflection->initializeLazyObject($object);
     }
 
     public function assertIsUninitializedProxy(mixed $object): void
     {
         $this->assertIsObject($object, 'Expected an object');
 
-        if (\PHP_VERSION_ID >= 80400) {
-            $reflection = new \ReflectionClass($object);
-            /** @psalm-suppress UndefinedMethod */
-            $this->assertTrue($reflection->isUninitializedLazyObject($object), 'Object is not an uninitialized proxy');
-        } else {
-            $this->assertInstanceOf(LazyObjectInterface::class, $object, 'Object is not a proxy');
-            $this->assertFalse($object->isLazyObjectInitialized(), 'Object is not an uninitialized proxy');
-        }
+        $reflection = new \ReflectionClass($object);
+        $this->assertTrue($reflection->isUninitializedLazyObject($object), 'Object is not an uninitialized proxy');
     }
 
     public function assertNotUninitializedProxy(mixed $object): void
     {
         $this->assertIsObject($object, 'Expected an object');
 
-        if (\PHP_VERSION_ID >= 80400) {
-            $reflection = new \ReflectionClass($object);
-            /** @psalm-suppress UndefinedMethod */
-            $this->assertFalse($reflection->isUninitializedLazyObject($object), 'Object is a proxy, but should not be');
-        } else {
-            if ($object instanceof LazyObjectInterface) {
-                $this->assertTrue($object->isLazyObjectInitialized(), 'Object is a proxy, but should not be');
-            } else {
-                // @phpstan-ignore method.alreadyNarrowedType
-                $this->assertNotInstanceOf(LazyObjectInterface::class, $object, 'Object is a proxy, but should not be');
-            }
-        }
+        $reflection = new \ReflectionClass($object);
+        $this->assertFalse($reflection->isUninitializedLazyObject($object), 'Object is a proxy, but should not be');
     }
 
     private function getLogger(): TestLogger

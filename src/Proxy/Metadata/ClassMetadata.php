@@ -64,28 +64,6 @@ final readonly class ClassMetadata
     }
 
     /**
-     * Converts a list of property names to an array suitable as the input for
-     * LazyGhostTrait::createLazyGhost().
-     *
-     * @param list<string> $eagerProperties
-     * @return array<string,true>
-     */
-    public function getVarExporterSkippedProperties(array $eagerProperties): array
-    {
-        $skippedProperties = [];
-
-        foreach ($eagerProperties as $name) {
-            $properties = $this->properties[$name] ?? [];
-
-            foreach ($properties as $property) {
-                $skippedProperties[$property->getScopeNotation()] = true;
-            }
-        }
-
-        return $skippedProperties;
-    }
-
-    /**
      * @param list<string> $eagerProperties
      * @return list<PropertyMetadata>
      */

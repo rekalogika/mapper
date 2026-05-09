@@ -1,5 +1,93 @@
 # CHANGELOG
 
+## 4.0.0
+
+This is a major release with breaking changes. See [UPGRADE-4.0.md](UPGRADE-4.0.md)
+for migration instructions.
+
+### Type system
+
+* **BC break:** Migrate from the deprecated `Symfony\Component\PropertyInfo\Type`
+  to `Symfony\Component\TypeInfo\Type`. The deprecated `PropertyInfo\Type`
+  class is replaced everywhere — in the public `TransformerInterface`,
+  `MainTransformerInterface`, `MapperFactory`, exception constructors, and
+  every internal helper.
+* **BC break:** Delete the `Rekalogika\Mapper\Transformer\MixedType` sentinel.
+  The TypeInfo `Type::mixed()` is a real `BuiltinType<MIXED>` and replaces it
+  everywhere. Every `Type|MixedType` union type signature collapses to plain
+  `Type`.
+* **BC break:** `MainTransformerInterface::transform()` accepts a single
+  `?Type $targetType` (which may be a `UnionType` / `NullableType`) instead of
+  the legacy `array<Type> $targetTypes`. Custom callers must pass a single
+  Type; `Rekalogika\Mapper\Util\TypeFactory::combine(array $types): ?Type` is
+  available to fold an array of alternatives into one Type.
+* **BC break:** Switch the property-info adapter from the deprecated
+  `getTypes()` to `getType()`. Two compatibility shims are kept inside
+  `PropertyMetadataFactory` to bridge two TypeInfo behavioural changes:
+  - `array<mixed,mixed>` phpdoc is rejected by TypeInfo's resolver; we catch
+    the `InvalidArgumentException` and fall back to the property's typed
+    declaration.
+  - `getType()` returns `BuiltinType<MIXED>` for accessor methods declaring
+    `mixed` return type, where the legacy `getTypes()` would have fallen
+    through to the property declaration. We restore the legacy behaviour by
+    preferring the property declaration when `getType()` returns mixed.
+* **Behaviour change:** `Symfony\Component\TypeInfo\Type\UnionType` sorts its
+  branches alphabetically by string form. The legacy code preserved phpdoc
+  declaration order. For collection types like
+  `array<array-key, A|B|C>` this means the alphabetically-first branch wins
+  the dispatch when a source value is mappable to multiple branches; the
+  source class is no longer guaranteed to pass through. Each element is still
+  guaranteed to be one of the union's member types.
+* **BC break:** On-disk caches (the warmable mapping file, the property-info
+  cache pool) must be cleared after upgrading. The serialized form of every
+  `Type` instance changed.
+
+### PHP 8.4 lazy objects
+
+* **BC break:** Bump PHP to `^8.4` and Symfony to `^7.4 || ^8.0`.
+* **BC break:** Remove all generated lazy-proxy classes. The library no
+  longer generates one PHP class per target — it uses native PHP 8.4
+  `ReflectionClass::newLazyGhost()` directly. The deleted classes are:
+  `Rekalogika\Mapper\Proxy\Implementation\{ProxyGenerator, ProxyRegistry,
+  VarExporterProxyFactory, WarmableVarExporterProxyFactory, ProxyFactory}`,
+  `Rekalogika\Mapper\Proxy\{ProxyAutoloaderInterface, ProxyGeneratorInterface,
+  ProxyRegistryInterface, ProxyNamer}`, and
+  `Rekalogika\Mapper\CacheWarmer\{WarmableProxyFactoryInterface,
+  WarmableProxyRegistryInterface}`. `PhpProxyFactory` is now the canonical
+  `ProxyFactoryInterface` implementation.
+* **BC break:** Drop the proxy-related Symfony service definitions
+  (`rekalogika.mapper.proxy.generator`, `rekalogika.mapper.proxy.registry`,
+  `rekalogika.mapper.proxy_autoloader`,
+  `rekalogika.mapper.proxy.factory.var_exporter`,
+  `rekalogika.mapper.proxy.factory.var_exporter.warmable`,
+  `rekalogika.mapper.proxy.factory.php`).
+  `rekalogika.mapper.proxy.factory` is the only service users should
+  reference.
+* **BC break:** `RekalogikaMapperBundle::boot()` and
+  `RekalogikaMapperBundle::shutdown()` no longer register an autoloader.
+  Remove any custom code that called these.
+* `ObjectToObjectMetadata::getTargetProxyClass()` returns the target class
+  itself (the lazy ghost is the same class), rather than a synthesised
+  `Rekalogika\Mapper\Generated\__CG__\…` name.
+* `ClassMetadata::getVarExporterSkippedProperties()` is removed —
+  `getPropertyMetadatas()` is the only remaining API.
+* `Debug\TraceData::isLazyLoadingResult()` now reads
+  `ReflectionClass::isUninitializedLazyObject()` at trace-collection time
+  instead of testing for the removed `LazyObjectInterface`.
+* `symfony/var-exporter` stays as a dependency only because
+  `WarmableMappingFactory`, `WarmableObjectMapperTableFactory`, and
+  `ObjectMapperTableWarmer` still use `VarExporter::export()` to dump
+  precomputed metadata to OPcache-friendly PHP files.
+
+### Internal
+
+* All Symfony component constraints unified to `^7.4 || ^8.0`.
+* Drop `symfony/polyfill-php83` (PHP 8.4 baseline).
+* Drop dead phpstan suppressions for `PropertyInfo\Type` deprecation,
+  `ProxyHelper::generateLazyGhost` deprecation, and
+  `ReflectionClass::newLazyGhost` "undefined method" warnings.
+* `composer.json` branch alias bumped to `4.0.x-dev`.
+
 ## 2.0.1
 
 * test: add test for persisting proxy
