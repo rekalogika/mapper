@@ -13,10 +13,11 @@
         <directory name="config" />
         <directory name="tests/src" />
         <directory name="tests/config" />
-        <ignoreFiles>
+        <ignoreFiles allowMissingFiles="true">
             <directory name="vendor" />
             <directory name="src/PHPStan" />
             <file name="tests/config/rekalogika-mapper/generated-mappings.php" />
+            <file name="tests/config/reference.php" />
         </ignoreFiles>
     </projectFiles>
 
@@ -110,17 +111,5 @@
                 <directory name="tests/src" />
             </errorLevel>
         </ClassMustBeFinal>
-        <DeprecatedClass>
-            <errorLevel type="suppress">
-                <directory name="src" />
-                <directory name="tests/src" />
-            </errorLevel>
-        </DeprecatedClass>
-        <DeprecatedMethod>
-            <errorLevel type="suppress">
-                <directory name="src" />
-                <directory name="tests/src" />
-            </errorLevel>
-        </DeprecatedMethod>
     </issueHandlers>
 </psalm>

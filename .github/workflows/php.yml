@@ -17,14 +17,9 @@ jobs:
     strategy:
       matrix:
         operating-system: [ubuntu-latest]
-        php: [ '8.2', '8.3', '8.4', '8.5' ]
-        symfony: [ '7.*' ]
+        php: [ '8.4', '8.5' ]
+        symfony: [ '7.*', '8.*' ]
         dep: [highest,lowest]
-        exclude:
-          - php: '8.2'
-            symfony: '8.*'
-          - php: '8.3'
-            symfony: '8.*'
 
     runs-on: ${{ matrix.operating-system }}
 
@@ -62,11 +57,11 @@ jobs:
 
     - name: Run psalm
       run: vendor/bin/psalm
-      if: matrix.dep == 'highest' && matrix.symfony == '7.*'
+      if: matrix.dep == 'highest' && matrix.symfony == '8.*' && matrix.php == '8.4'
 
     - name: Run phpstan
       run: vendor/bin/phpstan analyse
-      if: matrix.dep == 'highest' && matrix.symfony != '6.4.*'
+      if: matrix.dep == 'highest' && matrix.symfony == '8.*' && matrix.php == '8.4'
 
     - name: Run phpunit
       run: |
